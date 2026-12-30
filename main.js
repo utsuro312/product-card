@@ -1,54 +1,39 @@
-// Покрасить все карточки в фиолетовый
+import "./cards.js";
+import "./modal.js";
+import "./homework-6.js";
+import "./homework-7.js";
+import "./homework-8.js";
+import "./homework-9.js";
+import "./homework-10.js";
+import "./homework-11.js";
 
-const cards = document.querySelectorAll('.card');
-const turnCardsToPurple = document.querySelector('.button_panel__turnCardsPurple_buttton');
-const purpleColor = '#6f00ff';
-const pinkColor = '#cc00ff';
-
-turnCardsToPurple.addEventListener('click', () => {
-  cards.forEach((card) => card.style.backgroundColor = purpleColor)
-})
-
-// Покрасить первую карточку в розовый
-
-const firstCard = document.querySelector('.card');
-const turnFirstCardPink = document.querySelector('.button_panel__turnFirstCardPink_buttton');
-
-turnFirstCardPink.addEventListener('click', () => {
-  firstCard.style.backgroundColor = pinkColor;
-});
-
-// Открыть Google в новой вкладке
-
-const openNewGoogleTabButton = document.querySelector('.button_panel__newTabGoogle_buttton');
-
-openNewGoogleTabButton.addEventListener('click', openNewGoogleTab);
-
-function openNewGoogleTab() {
-  const answer = confirm('Действительно ли Вы хотите открыть Google в новой вкладке?');
-
-  if (answer === true) {
-    window.open('https://www.google.com');
+class Videocard {
+  constructor(brand, model, memory) {
+    this.brand = brand;
+    this.model = model;
+    this.memory = memory;
+  }
+  runBenchmark() {
+    console.log(`${this.brand} ${this.model} with ${this.memory}GB is now running.`);
   }
 }
 
-// Инвертировать цвет кнопки
+const videoCard = new Videocard("NVidea", "GTX1660", 4);
 
-const invertColorButton = document.querySelector('.button_panel__invertButtonColor_buttton');
+console.log(videoCard);
 
-invertColorButton.addEventListener('click', invertButtonColorToggle);
+videoCard.runBenchmark();
 
-function invertButtonColorToggle() {
-  invertColorButton.classList.toggle("button_panel__invertButtonColor_buttton__inverted_color");
+class VideocardWithCooling extends Videocard {
+  constructor(brand, model, memory, coolers, waterTubes) {
+    super(brand, model, memory)
+    this.coolers = coolers;
+    this.waterTubes = waterTubes;
+  }
+  runCoolingSystem() {
+    console.log(`${this.brand} ${this.model} with ${this.memory}GB is now running. ${this.coolers} coolers and ${this.waterTubes} water tubes are cooling the Videocard.`);
+  }
 }
 
-// Отобразить содержание при наведении
+const videoCardWithCoolingSystem = new VideocardWithCooling("NVidea", "GTX1660", 4, 5, 6);
 
-const productsSectionTitle = document.querySelector('.products__section_title');
-const elementText = document.querySelector('.products__section_title').innerText;
-
-productsSectionTitle.addEventListener('mouseover', displayElementContainmentInConsole);
-
-function displayElementContainmentInConsole() {
-  console.log(elementText);
-}

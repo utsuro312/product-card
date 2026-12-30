@@ -63,7 +63,7 @@ ul {
   box-shadow: 5px 5px 5px 0px #0000001a;
   border-radius: 20px;
   width: 600px;
-  height: 700px;
+  height: 730px;
 }
 
 .modal-showed {
@@ -328,6 +328,12 @@ footer {
   border: none;
 }
 
+.email_input:focus {
+  outline: none;
+  border-radius: 10px;
+  background-color: rgb(212, 212, 212);
+}
+
 .divider_vertical {
   width: 1px;
   background-color: #080805;
@@ -345,6 +351,17 @@ footer {
   font-weight: 500;
   background-color: #F7F7FA;
   cursor: pointer;
+}
+
+.reset_button {
+  margin: 0 40px 0;
+  color: #aeaf89;
+  font-weight: 200;
+}
+
+.reset_button:hover {
+  cursor: pointer;
+  color: #ffffff;
 }
 
 footer h2, h3 {

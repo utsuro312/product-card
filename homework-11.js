@@ -1,3 +1,15 @@
+import "./cards.js";
+import "./modal.js";
+import "./form.js";
+import "./homework-6.js";
+import "./homework-7.js";
+import "./homework-8.js";
+import "./homework-9.js";
+import "./homework-10.js";
+import "./homework-11.js";
+import { Form } from "./form.js";
+import { Modal } from "./modal.js";
+
 // Уровень 1, добавления футера
 
 const emailForm = document.querySelector('.email_subscription');
@@ -12,45 +24,45 @@ emailForm.addEventListener('submit', (event) => {
 
 // Уровень 2, добавления модального окна регистрации
 
-const registrationButton = document.querySelector('.button_panel__registration_buttton');
-const overlay = document.querySelector('.overlay');
-const registrationModal = document.querySelector('.modal');
-const closeModalButton = document.querySelector('.modal__close_modal');
+const regModal = new Modal ('reg_modal');
+const regButton = document.querySelector('.button_panel__registration_buttton');
 
-registrationButton.addEventListener('click', () => {
-  registrationModal.classList.add("modal-showed");
-  overlay.classList.add("overlay-showed");
+regButton.addEventListener('click', () => {
+  regModal.openModal();
+  regModal.checkModalState();
 });
 
-closeModalButton.addEventListener('click', () => {
-  registrationModal.classList.remove("modal-showed");
-  overlay.classList.remove("overlay-showed");
-});
-
-// Уровень 2, валидация пароля
+// Валидация паролей
 
 const passwordInput = document.querySelector('input[name=password]');
 const confirmInput = document.querySelector('input[name=password_confirmation]');
 
-function passwordConfirmValidity() {
-  confirmInput.setCustomValidity(
-    confirmInput.value === passwordInput.value ? '' : 'Пароли не совпадают'
-  );
-}
+const regForm = new Form ('reg_form');
 
-// Уровень 2, выведение формы в консоль
+passwordInput.addEventListener("change", (event) => {
+  regForm.checkIsValid();
+});
 
-const registrationForm = document.querySelector('.modal__registration_form');
+confirmInput.addEventListener("change", (event) => {
+  regForm.checkIsValid();
+});
+
+// Сброс значений формы
+
+const resetButton = document.querySelector('.reset_button');
+
+console.log(resetButton);
+
+resetButton.addEventListener("click", (event) => {
+  regForm.resetForm();
+});
+
+// Вывод данных в консоль через метод Класса
+
+const registrationForm = document.getElementById('reg_form')
 
 registrationForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  const createdOn = new Date();
-  const form = event.target;
-  const formData = new FormData(form);
-  const formObject = Object.fromEntries(formData.entries());
-  Object.assign(formObject, { createdOn: createdOn });
-  console.log(formObject);
-  registrationModal.classList.remove("modal-showed");
-  overlay.classList.remove("overlay-showed");
-})
-
+  console.log(regForm.getFormParameters())
+  regModal.closeModal();
+});
